@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crea tu cuenta de usuario en INTEGRATEL.">
+
+    <title>Crear cuenta | INTEGRATEL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <header>
+
+        <a href="../index.html" aria-label="INTEGRATEL — Inicio">
+            <img class="logo" src="../imagenes/logofinal-transparente.png" alt="Logo de INTEGRATEL">
+        </a>
+
+        <nav class="menu" aria-label="Navegación principal">
+            <ul class="menu_list">
+                <li><a href="../index.html#nosotros" class="menu_link">Nosotros</a></li>
+                <li><a href="./servicios.html" class="menu_link">Servicios</a></li>
+                <li><a href="./contacto.html" class="menu_link">Contacto</a></li>
+                <li class="menu-cta">
+                    <a href="./login.html" class="btn btn-primary btn-sm">Iniciar sesión</a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="auth">
+            <div class="container auth-layout">
+
+                <aside class="auth-aside">
+                    <span class="eyebrow">Nueva cuenta</span>
+                    <h1>Haz parte de INTEGRATEL</h1>
+                    <p>
+                        Crea tu cuenta para gestionar tus proyectos, mantener tu información
+                        actualizada y acceder a los servicios de nuestro equipo.
+                    </p>
+                    <ul class="auth-points">
+                        <li>Acceso a tu historial de proyectos</li>
+                        <li>Gestión de solicitudes y documentos</li>
+                        <li>Atención personalizada</li>
+                    </ul>
+                </aside>
+
+                <section class="auth-card">
+
+                    <div class="auth-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <line x1="19" y1="8" x2="19" y2="14"></line>
+                            <line x1="22" y1="11" x2="16" y2="11"></line>
+                        </svg>
+                    </div>
+
+                    <h2>Vamos a crear una cuenta</h2>
+                    <p class="auth-sub">Completa tus datos para registrarte en el área de usuarios.</p>
+
+                    <form class="auth-form" onsubmit="return false;">
+
+                        <div class="campo">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo"
+                                autocomplete="name" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="direccion">Dirección</label>
+                            <input type="text" id="direccion" name="direccion" placeholder="Dirección de residencia"
+                                autocomplete="street-address" required>
+                        </div>
+
+                        <div class="auth-grid">
+
+                            <div class="campo">
+                                <label for="telefono">Número telefónico</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="312 895 4367"
+                                    autocomplete="tel" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="cargo">Cargo</label>
+                                <input type="text" id="cargo" name="cargo" placeholder="Tu cargo"
+                                    autocomplete="organization-title" required>
+                            </div>
+
+                        </div>
+
+                        <div class="campo">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" name="password" placeholder="Crea tu contraseña"
+                                autocomplete="new-password" minlength="8"
+                                title="La contraseña debe tener mínimo 8 caracteres. Puedes usar letras, números y caracteres especiales."
+                                aria-describedby="password-hint" required>
+                            <p class="form-hint" id="password-hint">
+                                Mínimo 8 caracteres. Puedes incluir letras, números y caracteres especiales
+                                (!@#$%&*), para una mayor seguridad.
+                            </p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+
+                    </form>
+
+                    <div class="auth-actions">
+                        <a href="./login.html" class="auth-link">¿Ya tienes cuenta? Inicia sesión</a>
+                    </div>
+
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+                <img src="../imagenes/logofinal-footer.png" alt="INTEGRATEL">
+                <p>
+                    Conectamos infraestructura, energía y personas con soluciones integrales
+                    para el sector de las telecomunicaciones.
+                </p>
+            </div>
+
+            <div class="footer-contact">
+                <strong>Contacto</strong>
+                <a href="./contacto.html">Formulario de contacto</a>
+                <a href="./servicios.html">Nuestros servicios</a>
+                <span>Bogotá, Colombia</span>
+            </div>
+
+            <div class="redes1">
+                <div>
+                    <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/?locale=es_LA" aria-label="Facebook de INTEGRATEL">
+                        <img class="redes" src="../imagenes/facebook 2.png" alt="Facebook">
+                    </a>
+                </div>
+                <div>
+                    <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/" aria-label="Instagram de INTEGRATEL">
+                        <img class="redes" src="../imagenes/instagram  2.png" alt="Instagram">
+                    </a>
+                </div>
+                <div>
+                    <a target="_blank" rel="noopener noreferrer" href="https://x.com/iniciarsesion?lang=es" aria-label="X / Twitter de INTEGRATEL">
+                        <img class="redes" src="../imagenes/twitter 2.png" alt="X / Twitter">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="derechos_autor">© 2026 INTEGRATEL. Todos los derechos reservados.</p>
+            <p class="footer-tagline">Infraestructura · Energía · Telecomunicaciones</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

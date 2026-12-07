@@ -1,213 +1,121 @@
-body {
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    display: flex;
-    flex-direction: column;
-}
-
-header {
-    width: 100%;
-    /* min-height: 90px; */
-    padding: 15px 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: rgba(0, 0, 0, 0.75);
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
-    position: relative;
-    z-index: 10;
-}
-
-.menu {
-    display: flex;
-    align-items: center;
-}
-
-.menu_list {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    list-style: none;
-}
-
-.menu_list li {
-    list-style: none;
-}
-
-.menu_link {
-    display: block;
-    padding: 10px 15px;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 18px;
-    /* /* font-weight: bold;
-    border-radius: 8px;
-    transition:
-        color 0.3s ease,
-        background-color 0.3s ease,
-        transform 0.3s ease; */
-}
-
-*/ .menu_link:hover {
-    color: #ffffff;
-
-    background-color: #0099cc;
-
-    transform: translateY(-2px);
-}
-
-
-main {
-    flex: 1;
-
-    width: 100%;
-
-    padding: 80px 40px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
+/* =========================================================
+   INTEGRATEL — Servicios
+   ========================================================= */
 
 .contenedor {
-    width: 100%;
-    max-width: 1200px;
-
     display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 35px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
 }
-
 
 .card {
-    min-height: 430px;
-
-    padding: 35px 25px;
-
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+    align-items: flex-start;
 
-    text-align: center;
+    padding: 32px 26px;
 
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
 
-    color: #1a1a1a;
-
-    border-radius: 20px;
-
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.35);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-
 
 .card:hover {
-    transform: translateY(-10px);
-
-    box-shadow:
-        0 20px 40px rgba(0, 0, 0, 0.5);
+    transform: translateY(-8px);
+    border-color: rgba(8, 122, 200, 0.45);
+    box-shadow: var(--shadow-lg);
 }
 
+.card-icon {
+    width: 92px;
+    height: 92px;
 
-.img1 {
-    width: 150px;
-    height: 150px;
-
-    object-fit: contain;
-
-    margin-bottom: 25px;
-
-    transition: transform 0.3s ease;
-}
-
-.card:hover .img1 {
-    transform: scale(1.08);
-}
-
-
-.card h2 {
-    margin-bottom: 20px;
-
-    color: #075985;
-
-    font-size: 26px;
-
-    font-weight: bold;
-}
-
-
-.card p {
-    max-width: 320px;
-
-    color: #444444;
-
-    font-size: 16px;
-
-    line-height: 1.7;
-
-    text-align: center;
-}
-
-
-
-footer {
-    width: 100%;
-
-    padding: 25px 40px;
+    margin-bottom: 22px;
 
     display: flex;
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: 15px;
-
-    background-color: rgba(0, 0, 0, 0.85);
-
-    box-shadow:
-        0 -3px 15px rgba(0, 0, 0, 0.3);
-}
-
-
-.redes1 {
-    display: flex;
-
     align-items: center;
     justify-content: center;
 
-    gap: 25px;
+    background: linear-gradient(145deg, var(--frost), #e8eef3);
+    border: 1px solid var(--gray-blue);
+    border-radius: 20px;
+
+    transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.redes {
-    width: 35px;
-    height: 35px;
+.card:hover .card-icon {
+    transform: scale(1.06);
+    background: linear-gradient(145deg, rgba(8, 122, 200, 0.12), rgba(23, 99, 154, 0.06));
+}
 
+.img1 {
+    width: 58px;
+    height: 58px;
     object-fit: contain;
-
-    transition:
-        transform 0.3s ease,
-        opacity 0.3s ease;
 }
 
-.redes:hover {
-    transform: scale(1.2);
+.card h2 {
+    margin-bottom: 10px;
 
-    opacity: 0.75;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
 
-.derechos_autor {
-    color: #cccccc;
+.servicios-cta {
+    margin-top: clamp(48px, 6vw, 72px);
+    padding: clamp(32px, 5vw, 52px);
 
-    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 
     text-align: center;
+
+    background:
+        radial-gradient(circle at 85% 15%, rgba(8, 122, 200, 0.55), transparent 55%),
+        linear-gradient(120deg, var(--navy), var(--medium));
+
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    color: var(--white);
+}
+
+.servicios-cta h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.servicios-cta p {
+    margin-bottom: 14px;
+    color: rgba(244, 246, 248, 0.82);
+    font-size: 16px;
+}
+
+@media (max-width: 1024px) {
+    .contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .servicios-cta .btn {
+        width: 100%;
+    }
 }

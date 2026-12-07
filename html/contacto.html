@@ -1,149 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telecomunicaciones</title>
-    <link rel="stylesheet" href="./../css/general.css">
-    <link rel="stylesheet" href="./../css/contacto.css">
+    <meta name="description" content="Contacta a INTEGRATEL y cuéntanos tu proyecto de infraestructura, telecomunicaciones u obra civil.">
+
+    <title>Contacto | INTEGRATEL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/general.css">
+    <link rel="stylesheet" href="../css/contacto.css">
 </head>
 
-<body style="
-        background-image: url('https://img.magnific.com/fotos-premium/mast-telecomunicaciones-antenas-television-tecnologia-inalambrica_54109-365.jpg');
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-attachment: fixed;">
+<body>
 
     <header>
 
-        <span><img class="logo"
-                src="./../imagenes/logofinal.jpeg"
-                alt=""></span>
-        <nav class="menu"></nav>
-        <ul class="menu_list">
+        <a href="../index.html" aria-label="INTEGRATEL — Inicio">
+            <img class="logo" src="../imagenes/logofinal-transparente.png" alt="Logo de INTEGRATEL">
+        </a>
 
-            <li>
-                <a href="./../index.html" class="menu_link">Inicio</a>
-            </li>
-
-            <li>
-                <a href="./servicios.html" class="menu_link">Servicios</a>
-            </li>
-            <li>
-                <a href="./contacto.html" class="menu_link">Contacto</a>
-            </li>
-        </ul>
+        <nav class="menu" aria-label="Navegación principal">
+            <ul class="menu_list">
+                <li><a href="../index.html#nosotros" class="menu_link">Nosotros</a></li>
+                <li><a href="./servicios.html" class="menu_link">Servicios</a></li>
+                <li><a href="./contacto.html" class="menu_link">Contacto</a></li>
+                <li class="menu-cta">
+                    <a href="./login.html" class="btn btn-primary btn-sm">Iniciar sesión</a>
+                </li>
+            </ul>
         </nav>
-    </header>
 
+    </header>
 
     <main>
 
-        <section class="contacto">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Hablemos</span>
+                <h1>Contáctanos</h1>
+                <p>
+                    ¿Tienes alguna pregunta o necesitas información sobre nuestros servicios?
+                    Déjanos tus datos y nos pondremos en contacto contigo.
+                </p>
+            </div>
+        </section>
 
-            <h1>Contáctanos</h1>
+        <section class="section">
+            <div class="container contact-layout">
 
-            <p class="descripcion">
-                ¿Tienes alguna pregunta o necesitas información sobre
-                nuestros servicios? Déjanos tus datos y nos pondremos
-                en contacto contigo.
-            </p>
+                <div class="contacto">
 
+                    <h2>Cuéntanos tu proyecto</h2>
+                    <p class="descripcion">
+                        Completa el formulario y un asesor de INTEGRATEL te responderá a la brevedad.
+                    </p>
 
-            <form class="formulario_contacto" action="#" method="post">
+                    <form class="formulario_contacto" action="#" method="post">
 
-                <div class="campo">
+                        <div class="campo">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+                        </div>
 
-                    <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="322 807 6116">
+                        </div>
+
+                        <div class="campo">
+                            <label for="servicio">Servicio de interés</label>
+                            <select id="servicio" name="servicio" required>
+                                <option value="">Selecciona un servicio</option>
+                                <option value="obra-civil">Obra Civil</option>
+                                <option value="telecomunicaciones">Telecomunicaciones</option>
+                                <option value="energia">Energía</option>
+                                <option value="infraestructura">Infraestructura</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo campo-full">
+                            <label for="asunto">Asunto</label>
+                            <input type="text" id="asunto" name="asunto" placeholder="Escribe el asunto" required>
+                        </div>
+
+                        <div class="campo campo-full">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="campo-full">Enviar mensaje</button>
+
+                    </form>
 
                 </div>
 
-                <div class="campo">
+                <aside class="contact-info">
 
-                    <label for="correo"> Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                    <h2>Información de contacto</h2>
+                    <p>Estamos disponibles para acompañarte en cada etapa de tu proyecto.</p>
 
-                </div>
+                    <ul class="info-list">
+                        <li>
+                            <span class="info-icon" aria-hidden="true">✉</span>
+                            <div>
+                                <strong>Correo</strong>
+                                <a href="mailto:damian.cruzwaldo@integratel.net">damian.cruzwaldo@integratel.net</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="info-icon" aria-hidden="true">✆</span>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <a href="tel:+573228076116">+57 322 807 6116</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="info-icon" aria-hidden="true">⌖</span>
+                            <div>
+                                <strong>Ubicación</strong>
+                                <span>Bogotá, Colombia</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="info-icon" aria-hidden="true">◷</span>
+                            <div>
+                                <strong>Horario</strong>
+                                <span>Lunes a viernes · 8:00 a 18:00</span>
+                            </div>
+                        </li>
+                    </ul>
 
+                    <div class="contact-tags">
+                        <span>Obra civil</span>
+                        <span>Telecomunicaciones</span>
+                        <span>Energía</span>
+                        <span>Infraestructura</span>
+                    </div>
 
-                <div class="campo">
+                </aside>
 
-                    <label for="telefono">Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" placeholder="3128954367"></div>
-
-                
-                <div class="campo">
-
-                    <label for="servicio">Servicio de interés</label>
-                    <select id="servicio" name="servicio" required>
-
-                        <option value="">Selecciona un servicio</option>
-                        <option value="obra-civil">Obra Civil</option>
-                        <option value="telecomunicaciones">Telecomunicaciones</option>
-                        <option value="electricidad">Electricidad</option>
-                        <option value="otro">Otro</option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="campo">
-
-                    <label for="asunto">Asunto</label>
-                    <input type="text" id="asunto" name="asunto" placeholder="Escribe el asunto" required>
-
-                </div>
- 
-                <div class="campo">
-                    <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
-
-                </div>
-               
-                <button type="submit">Enviar mensaje</button>
-
-            </form>
-
+            </div>
         </section>
 
     </main>
+
     <footer>
 
-        <div class="redes1">
+        <div class="footer-inner">
 
-            <div>
-                <a target="_blank" rel="" href="https://www.facebook.com/?locale=es_LA">
-                    <img class="redes" src="./../imagenes/facebook 2.png" alt="Facebook">
-                </a>
+            <div class="footer-brand">
+                <img src="../imagenes/logofinal-footer.png" alt="INTEGRATEL">
+                <p>
+                    Conectamos infraestructura, energía y personas con soluciones integrales
+                    para el sector de las telecomunicaciones.
+                </p>
             </div>
 
-
-            <div>
-                <a target="_blank" rel="" href="https://www.instagram.com/">
-                    <img class="redes" src="./../imagenes/instagram  2.png" alt="Instagram">
-                </a>
+            <div class="footer-contact">
+                <strong>Contacto</strong>
+                <a href="./contacto.html">Formulario de contacto</a>
+                <a href="./servicios.html">Nuestros servicios</a>
+                <span>Bogotá, Colombia</span>
             </div>
 
-
-            <div>
-                <a target="_blank" rel="noopener noreferrer" href="https://x.com/iniciarsesion?lang=es">
-                    <img class="redes" src="./../imagenes/twitter 2.png" alt="X / Twitter">
-                </a>
+            <div class="redes1">
+                <div>
+                    <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/?locale=es_LA" aria-label="Facebook de INTEGRATEL">
+                        <img class="redes" src="../imagenes/facebook 2.png" alt="Facebook">
+                    </a>
+                </div>
+                <div>
+                    <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/" aria-label="Instagram de INTEGRATEL">
+                        <img class="redes" src="../imagenes/instagram  2.png" alt="Instagram">
+                    </a>
+                </div>
+                <div>
+                    <a target="_blank" rel="noopener noreferrer" href="https://x.com/iniciarsesion?lang=es" aria-label="X / Twitter de INTEGRATEL">
+                        <img class="redes" src="../imagenes/twitter 2.png" alt="X / Twitter">
+                    </a>
+                </div>
             </div>
 
         </div>
 
-
-        <p class="derechos_autor">
-            Todos los derechos de autor reservados - 2026
-        </p>
+        <div class="footer-bottom">
+            <p class="derechos_autor">© 2026 INTEGRATEL. Todos los derechos reservados.</p>
+            <p class="footer-tagline">Infraestructura · Energía · Telecomunicaciones</p>
+        </div>
 
     </footer>
-
 
 </body>
 
