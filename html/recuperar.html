@@ -71,7 +71,7 @@
                         Ingresa el correo ya inscrito y te enviaremos un enlace para cambiar tu contraseña.
                     </p>
 
-                    <form class="auth-form" onsubmit="return false;">
+                    <form class="auth-form" id="forgot-form">
 
                         <div class="campo">
                             <label for="correo">Correo electrónico inscrito</label>
@@ -83,6 +83,8 @@
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block">Enviar enlace</button>
+
+                        <p class="form-status" id="forgot-status" role="status" aria-live="polite"></p>
 
                     </form>
 
@@ -144,6 +146,7 @@
 
     </footer>
 
+    <script src="../js/auth.js"></script>
 </body>
 
 </html>

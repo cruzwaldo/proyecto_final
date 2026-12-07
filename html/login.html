@@ -69,11 +69,11 @@
                     <h2>Iniciar sesión</h2>
                     <p class="auth-sub">Ingresa tus datos para acceder a tu cuenta de INTEGRATEL.</p>
 
-                    <form class="auth-form" onsubmit="return false;">
+                    <form class="auth-form" id="login-form">
 
                         <div class="campo">
-                            <label for="nombre">Nombre</label>
-                            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre"
+                            <label for="nombre">Nombre o correo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre o correo"
                                 autocomplete="username" required>
                         </div>
 
@@ -84,6 +84,8 @@
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block">Aceptar</button>
+
+                        <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
 
                     </form>
 
@@ -145,6 +147,7 @@
 
     </footer>
 
+    <script src="../js/auth.js"></script>
 </body>
 
 </html>

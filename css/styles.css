@@ -228,7 +228,7 @@
     color: var(--medium);
 }
 
-/* ---------------- Ciudad inteligente ---------------- */
+/* ---------------- Nosotros: misión y visión ---------------- */
 
 .section-smart {
     background:
@@ -238,115 +238,95 @@
     border-bottom: 1px solid var(--gray-blue);
 }
 
-.smart-layout {
+.section-smart .section-text + .section-text {
+    margin-top: 10px;
+}
+
+.mv-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(40px, 6vw, 72px);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
 }
 
-.smart-copy .section-title {
-    margin-bottom: 18px;
+.mv-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: clamp(30px, 4vw, 44px);
+
+    background:
+        radial-gradient(circle at 100% 0%, rgba(8, 122, 200, 0.45), transparent 55%),
+        linear-gradient(150deg, var(--navy), #0a3b63);
+
+    border: 1px solid rgba(8, 122, 200, 0.32);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    color: var(--white);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.smart-list {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-
-    margin: 30px 0 34px;
+.mv-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(158, 211, 242, 0.55);
 }
 
-.smart-list li {
-    display: flex;
-    gap: 16px;
+.mv-card--vision {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(158, 211, 242, 0.32), transparent 55%),
+        linear-gradient(150deg, #0a3b63, var(--medium));
 }
 
-.check {
-    flex: 0 0 auto;
+.mv-index {
+    position: absolute;
+    top: 18px;
+    right: 28px;
 
-    width: 30px;
-    height: 30px;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+
+    color: rgba(244, 246, 248, 0.08);
+    pointer-events: none;
+}
+
+.mv-icon {
+    width: 64px;
+    height: 64px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    color: var(--white);
-    font-size: 15px;
+    margin-bottom: 24px;
+
+    color: #9ed3f2;
+    background-color: rgba(158, 211, 242, 0.12);
+    border: 1px solid rgba(158, 211, 242, 0.35);
+    border-radius: 18px;
+}
+
+.mv-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.mv-card h3 {
+    margin-bottom: 12px;
+
+    font-size: clamp(21px, 2.4vw, 25px);
     font-weight: 700;
-
-    background: linear-gradient(145deg, var(--electric), var(--medium));
-    border-radius: 50%;
-    box-shadow: 0 6px 14px rgba(8, 122, 200, 0.3);
+    letter-spacing: -0.01em;
 }
 
-.smart-list strong {
-    display: block;
-    margin-bottom: 2px;
-    color: var(--navy);
+.mv-card p {
+    max-width: 520px;
+
+    color: rgba(244, 246, 248, 0.84);
     font-size: 16px;
-}
-
-.smart-list p {
-    color: var(--muted);
-    font-size: 14.5px;
-    line-height: 1.65;
-}
-
-.smart-visual {
-    position: relative;
-    min-height: clamp(360px, 42vw, 520px);
-
-    background-image: url("../imagenes/ciudad-inteligente.svg");
-    background-size: cover;
-    background-position: center;
-    background-color: var(--navy);
-
-    border: 1px solid rgba(8, 122, 200, 0.3);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-}
-
-.smart-visual::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(6, 33, 61, 0) 45%, rgba(6, 33, 61, 0.85) 100%);
-}
-
-.smart-frame {
-    position: absolute;
-    inset: 18px;
-    border: 1px solid rgba(244, 246, 248, 0.28);
-    border-radius: 14px;
-    z-index: 2;
-}
-
-.smart-chips {
-    position: absolute;
-    left: 18px;
-    right: 18px;
-    bottom: 18px;
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.chip {
-    padding: 8px 14px;
-
-    color: var(--white);
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-
-    background-color: rgba(8, 122, 200, 0.35);
-    border: 1px solid rgba(199, 208, 217, 0.4);
-    border-radius: 999px;
-    backdrop-filter: blur(8px);
+    line-height: 1.75;
 }
 
 /* ---------------- Galería de proyectos ---------------- */
@@ -419,16 +399,14 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .smart-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .smart-visual {
-        order: -1;
-    }
-
     .imagen {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .mv-grid {
+        grid-template-columns: 1fr;
     }
 }
 

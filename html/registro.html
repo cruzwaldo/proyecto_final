@@ -71,12 +71,18 @@
                     <h2>Vamos a crear una cuenta</h2>
                     <p class="auth-sub">Completa tus datos para registrarte en el área de usuarios.</p>
 
-                    <form class="auth-form" onsubmit="return false;">
+                    <form class="auth-form" id="register-form">
 
                         <div class="campo">
                             <label for="nombre">Nombre completo</label>
                             <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo"
                                 autocomplete="name" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com"
+                                autocomplete="email" required>
                         </div>
 
                         <div class="campo">
@@ -114,6 +120,8 @@
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+
+                        <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
 
                     </form>
 
@@ -174,6 +182,7 @@
 
     </footer>
 
+    <script src="../js/auth.js"></script>
 </body>
 
 </html>

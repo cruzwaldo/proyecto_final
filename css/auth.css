@@ -244,6 +244,51 @@
     margin-top: 6px;
 }
 
+.auth-form button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.form-status {
+    display: none;
+
+    padding: 11px 14px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+}
+
+.form-status.is-visible {
+    display: block;
+}
+
+.form-status.success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+
+.form-status.error {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.form-status.info {
+    color: var(--medium);
+    background-color: rgba(8, 122, 200, 0.08);
+    border-color: rgba(8, 122, 200, 0.2);
+}
+
+.form-status a {
+    color: inherit;
+    font-weight: 700;
+}
+
 .auth-actions {
     display: flex;
     flex-direction: column;
