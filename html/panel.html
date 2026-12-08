@@ -26,8 +26,17 @@
 
         <nav class="menu" aria-label="Navegación principal">
             <ul class="menu_list">
-                <li><a href="../index.html" class="menu_link">Inicio</a></li>
-                <li><a href="./contacto.html" class="menu_link">Contacto</a></li>
+                <li class="menu-dropdown">
+                    <details>
+                        <summary class="menu_link">Módulos <span aria-hidden="true">▾</span></summary>
+                        <ul class="menu-dropdown_list">
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=contabilidad">Contabilidad</a></li>
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=recursos-humanos">Recursos Humanos</a></li>
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=seguimiento">Seguimiento</a></li>
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=facturacion">Facturación</a></li>
+                        </ul>
+                    </details>
+                </li>
                 <li class="menu-cta">
                     <button type="button" class="btn btn-outline btn-sm" id="logout-button">Cerrar sesión</button>
                 </li>

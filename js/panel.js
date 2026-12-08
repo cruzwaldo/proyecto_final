@@ -25,6 +25,17 @@ try {
   /* Si no hay sesión guardada, se conserva el texto por defecto */
 }
 
+/* Preselecciona el módulo indicado en la URL (?modulo=...) */
+if (panelForm) {
+  const requestedModule = new URLSearchParams(window.location.search).get('modulo');
+  if (requestedModule) {
+    const radio = panelForm.querySelector(
+      `input[name="modulo"][value="${requestedModule}"]`
+    );
+    if (radio) radio.checked = true;
+  }
+}
+
 /* Selección del módulo */
 if (panelForm) {
   panelForm.addEventListener('submit', (event) => {

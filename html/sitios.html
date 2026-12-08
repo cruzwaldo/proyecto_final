@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Módulo de sitios de INTEGRATEL: carga de archivos Excel y consulta por ASSET NAME.">
+    <meta name="description" content="Módulo de sitios de INTEGRATEL: carga de archivos Excel y consulta por SITE NUMBER.">
 
     <title>Sitios | INTEGRATEL</title>
 
@@ -28,7 +28,17 @@
             <ul class="menu_list">
                 <li><a href="./panel.html" class="menu_link">Panel</a></li>
                 <li><a href="./sitios.html" class="menu_link">Sitios</a></li>
-                <li><a href="./contacto.html" class="menu_link">Contacto</a></li>
+                <li class="menu-dropdown">
+                    <details>
+                        <summary class="menu_link">Módulos <span aria-hidden="true">▾</span></summary>
+                        <ul class="menu-dropdown_list">
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=contabilidad">Contabilidad</a></li>
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=recursos-humanos">Recursos Humanos</a></li>
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=seguimiento">Seguimiento</a></li>
+                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=facturacion">Facturación</a></li>
+                        </ul>
+                    </details>
+                </li>
                 <li class="menu-cta">
                     <button type="button" class="btn btn-outline btn-sm" id="logout-button">Cerrar sesión</button>
                 </li>
@@ -39,14 +49,11 @@
 
     <main>
 
-        <section class="page-hero">
+        <section class="page-hero sitios-hero">
             <div class="container">
                 <span class="eyebrow">Módulo de sitios</span>
                 <h1>Gestión de sitios e infraestructura</h1>
-                <p>
-                    Carga la base de sitios desde un archivo Excel o CSV, intégrala con MongoDB
-                    y consulta la información de cada sitio por su SITE NUMBER.
-                </p>
+                
             </div>
         </section>
 
@@ -55,51 +62,20 @@
 
                 <div class="sitios-layout">
 
-                    <!-- Carga de archivo -->
-                    <section class="sitios-card">
-
-                        <span class="step-badge">Paso 1</span>
-                        <h2>Cargar archivo</h2>
-
-                        <form id="upload-form" class="sitios-form">
-
-                            <div class="upload-compact">
-                                <label class="btn btn-outline attach-btn" for="archivo" id="file-drop">
-                                    <span aria-hidden="true">＋</span>
-                                    Adjuntar
-                                </label>
-                                <input type="file" id="archivo" name="archivo" accept=".xlsx,.xls,.csv" required>
-
-                                <button type="submit" class="btn btn-primary">Cargar</button>
-                            </div>
-
-                            <p class="file-name" id="file-name">Ningún archivo adjunto</p>
-
-                            <p class="form-status" id="upload-status" role="status" aria-live="polite"></p>
-
-                        </form>
-
-                    </section>
-
                     <!-- Consulta -->
-                    <section class="sitios-card">
+                    <section class="sitios-card sitios-card-compact"
 
-                        <span class="step-badge">Paso 2</span>
-                        <h2>Consultar por SITE NUMBER</h2>
-                        <p class="sitios-text">
-                            Escribe el SITE NUMBER o una parte de él. La búsqueda no distingue
-                            mayúsculas y devuelve hasta 50 coincidencias.
-                        </p>
-
+                        <h2>Consulta</h2>
+                       
                         <form id="search-form" class="sitios-form">
 
                             <div class="campo">
                                 <label for="siteNumber">SITE NUMBER</label>
                                 <input type="search" id="siteNumber" name="siteNumber"
-                                    placeholder="Ej. TORRE-BOG-001" autocomplete="off" required>
+                                    placeholder="SITE NUMBER" autocomplete="off" required>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-block">Buscar sitio</button>
+                            <button type="submit" class="btn btn-primary btn-block">Buscar</button>
 
                             <p class="form-status" id="search-status" role="status" aria-live="polite"></p>
 
@@ -107,34 +83,28 @@
 
                     </section>
 
+                    <!-- Resultados -->
+                    <section class="results-panel" id="results-panel" hidden>
+                        <div class="results-head">
+                            <h2>Resultados</h2>
+                            <span class="results-count" id="results-count"></span>
+                        </div>
+
+                        <div class="results-grid" id="results-body"></div>
+                    </section>
+
+                    <!-- Mapa -->
+                    <div class="site-map" id="site-map" hidden>
+                        <div class="site-map-head">
+                            <h3 id="site-map-title">Ubicación</h3>
+                            <a id="site-map-external" class="map-link" href="#" target="_blank"
+                                rel="noopener noreferrer">Abrir en Google Maps</a>
+                        </div>
+                        <iframe id="site-map-frame" title="Mapa del sitio" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+
                 </div>
-
-                <!-- Resultados -->
-                <section class="results-panel" id="results-panel" hidden>
-                    <div class="results-head">
-                        <h2>Resultados</h2>
-                        <span class="results-count" id="results-count"></span>
-                    </div>
-
-                    <div class="table-wrap">
-                        <table class="sitios-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">ASSET NAME</th>
-                                    <th scope="col">TOWER SITE TYPE</th>
-                                    <th scope="col">TOWER HEIGHT</th>
-                                    <th scope="col">DEPARTMENT</th>
-                                    <th scope="col">MUNICIPALITY</th>
-                                    <th scope="col">REGIÓN OPERATIVA</th>
-                                    <th scope="col">DECIMAL LATITUDE</th>
-                                    <th scope="col">DECIMAL LONGITUDE</th>
-                                    <th scope="col">DIRECCIÓN</th>
-                                </tr>
-                            </thead>
-                            <tbody id="results-body"></tbody>
-                        </table>
-                    </div>
-                </section>
 
             </div>
         </section>

@@ -200,7 +200,7 @@ export async function importarSitiosDesdeArchivo({ buffer, originalname }) {
   }
 
   if (registros.size === 0) {
-    throw createError('No se encontraron registros con ASSET NAME válido');
+    throw createError('No se encontraron registros con ASSET NAME o SITE NUMBER válido');
   }
 
   const operations = [...registros.values()].map((registro) => ({
@@ -225,6 +225,28 @@ export async function importarSitiosDesdeArchivo({ buffer, originalname }) {
       actualizados,
       filasOmitidas,
     },
+  };
+}
+
+/**
+ * Indica si ya hay sitios cargados y cuál fue el último archivo importado,
+ * para que la información permanezca disponible siempre (aunque se recargue
+ * la página o se reinicie el servidor).
+ */
+export async function obtenerEstadoImportacion() {
+  const [total, ultimo] = await Promise.all([
+    Sitio.countDocuments(),
+    Sitio.findOne()
+      .sort({ updatedAt: -1 })
+      .select('sourceFile updatedAt')
+      .lean(),
+  ]);
+
+  return {
+    cargado: total > 0,
+    archivo: ultimo?.sourceFile || '',
+    total,
+    actualizadoEn: ultimo?.updatedAt || null,
   };
 }
 

@@ -1,6 +1,7 @@
 import {
   importarSitiosDesdeArchivo,
   buscarSitiosPorSiteNumber,
+  obtenerEstadoImportacion,
 } from '../services/sitios.service.js';
 
 export async function importarSitios(req, res, next) {
@@ -17,6 +18,14 @@ export async function importarSitios(req, res, next) {
     });
 
     res.status(201).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function consultarEstado(req, res, next) {
+  try {
+    res.json(await obtenerEstadoImportacion());
   } catch (error) {
     next(error);
   }

@@ -1,14 +1,10 @@
 /* =========================================================
    INTEGRATEL — Módulo de sitios
-   Carga de Excel y consulta por ASSET NAME
+   Consulta por SITE NUMBER
    ========================================================= */
 
 const API_BASE = window.INTEGRATEL_API_URL || 'http://localhost:3000/api';
 
-const uploadForm = document.querySelector('#upload-form');
-const fileInput = document.querySelector('#archivo');
-const fileName = document.querySelector('#file-name');
-const uploadStatus = document.querySelector('#upload-status');
 const logoutButton = document.querySelector('#logout-button');
 
 const searchForm = document.querySelector('#search-form');
@@ -17,7 +13,10 @@ const resultsPanel = document.querySelector('#results-panel');
 const resultsBody = document.querySelector('#results-body');
 const resultsCount = document.querySelector('#results-count');
 
-const DEFAULT_FILE_TEXT = 'Ningún archivo adjunto';
+const siteMap = document.querySelector('#site-map');
+const siteMapFrame = document.querySelector('#site-map-frame');
+const siteMapTitle = document.querySelector('#site-map-title');
+const siteMapExternal = document.querySelector('#site-map-external');
 
 /* ---------------- Utilidades ---------------- */
 
@@ -71,98 +70,129 @@ async function readJson(response) {
   }
 }
 
-/* ---------------- Carga de archivo ---------------- */
+/* ---------------- Consulta por SITE NUMBER ---------------- */
 
-function updateFileLabel(file) {
-  if (!file) {
-    fileName.textContent = DEFAULT_FILE_TEXT;
-    fileName.classList.remove('has-file');
-    return;
+/**
+ * Texto de búsqueda para el mapa: usa las coordenadas exactas si existen;
+ * si no, busca por SITE NUMBER y ubicación.
+ */
+function buildMapsQuery(sitio) {
+  const hasCoordinates =
+    sitio.decimalLatitude !== null &&
+    sitio.decimalLatitude !== undefined &&
+    sitio.decimalLatitude !== '' &&
+    sitio.decimalLongitude !== null &&
+    sitio.decimalLongitude !== undefined &&
+    sitio.decimalLongitude !== '' &&
+    Number.isFinite(Number(sitio.decimalLatitude)) &&
+    Number.isFinite(Number(sitio.decimalLongitude));
+
+  if (hasCoordinates) {
+    return `${Number(sitio.decimalLatitude)},${Number(sitio.decimalLongitude)}`;
   }
 
-  fileName.textContent = file.name;
-  fileName.classList.add('has-file');
+  return [sitio.siteNumber || sitio.assetName, sitio.municipality, sitio.department]
+    .filter(Boolean)
+    .join(', ');
 }
 
-if (fileInput) {
-  fileInput.addEventListener('change', () => {
-    updateFileLabel(fileInput.files[0]);
-    clearStatus(uploadStatus);
-  });
+/** Enlace para abrir el sitio en Google Maps. */
+function buildMapsUrl(sitio) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    buildMapsQuery(sitio)
+  )}`;
 }
 
-if (uploadForm) {
-  const submitButton = uploadForm.querySelector('button[type="submit"]');
-
-  uploadForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    clearStatus(uploadStatus);
-
-    const file = fileInput.files[0];
-
-    if (!file) {
-      setStatus(uploadStatus, 'Adjunta un archivo para cargar.', 'error');
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append('archivo', file);
-
-    setLoading(submitButton, true, 'Cargando archivo...');
-
-    try {
-      const response = await fetch(`${API_BASE}/sitios/import`, {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await readJson(response);
-
-      if (!response.ok) {
-        throw new Error(data.message || 'No se pudo procesar el archivo.');
-      }
-
-      setStatus(uploadStatus, data.message, 'success');
-
-      uploadForm.reset();
-      updateFileLabel(null);
-    } catch (error) {
-      setStatus(uploadStatus, error.message, 'error');
-    } finally {
-      setLoading(submitButton, false);
-    }
-  });
+/** URL del mapa incrustado (iframe) dentro de la página. */
+function buildMapsEmbedUrl(sitio) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(
+    buildMapsQuery(sitio)
+  )}&z=16&output=embed`;
 }
 
-/* ---------------- Consulta por ASSET NAME ---------------- */
+/** Muestra el mapa del sitio seleccionado dentro de la misma página. */
+function showSiteMap(sitio, { scroll = false } = {}) {
+  if (!siteMap || !siteMapFrame || !sitio) return;
+
+  const siteNumber = displayValue(sitio.siteNumber || sitio.assetName);
+
+  siteMapTitle.textContent = `Ubicación · ${siteNumber}`;
+  siteMapFrame.src = buildMapsEmbedUrl(sitio);
+
+  if (siteMapExternal) {
+    siteMapExternal.href = buildMapsUrl(sitio);
+  }
+
+  siteMap.hidden = false;
+
+  if (scroll) {
+    siteMap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
 
 function renderSitios(sitios) {
   if (!sitios || sitios.length === 0) {
     resultsPanel.hidden = true;
     resultsBody.innerHTML = '';
+    if (siteMap) siteMap.hidden = true;
     return;
   }
 
+  const CARD_FIELDS = [
+    ['ASSET NAME', 'assetName'],
+    ['TOWER SITE TYPE', 'towerSiteType'],
+    ['TOWER HEIGHT', 'towerHeight'],
+    ['DEPARTMENT', 'department'],
+    ['MUNICIPALITY', 'municipality'],
+    ['REGIÓN OPERATIVA', 'regionOperativa'],
+    ['DECIMAL LATITUDE', 'decimalLatitude'],
+    ['DECIMAL LONGITUDE', 'decimalLongitude'],
+    ['DIRECCIÓN', 'direccion'],
+  ];
+
   resultsBody.innerHTML = sitios
-    .map(
-      (sitio) => `
-        <tr>
-          <td>${escapeHtml(displayValue(sitio.assetName))}</td>
-          <td>${escapeHtml(displayValue(sitio.towerSiteType))}</td>
-          <td>${escapeHtml(displayValue(sitio.towerHeight))}</td>
-          <td>${escapeHtml(displayValue(sitio.department))}</td>
-          <td>${escapeHtml(displayValue(sitio.municipality))}</td>
-          <td>${escapeHtml(displayValue(sitio.regionOperativa))}</td>
-          <td>${escapeHtml(displayValue(sitio.decimalLatitude))}</td>
-          <td>${escapeHtml(displayValue(sitio.decimalLongitude))}</td>
-          <td>${escapeHtml(displayValue(sitio.direccion))}</td>
-        </tr>
-      `
-    )
+    .map((sitio, index) => {
+      const siteNumber = displayValue(sitio.siteNumber || sitio.assetName);
+      const mapsUrl = buildMapsUrl(sitio);
+
+      const fields = CARD_FIELDS.map(
+        ([label, key]) => `
+          <div class="site-card-field">
+            <dt>${label}</dt>
+            <dd>${escapeHtml(displayValue(sitio[key]))}</dd>
+          </div>
+        `
+      ).join('');
+
+      return `
+        <article class="site-card">
+          <div class="site-card-head">
+            <a class="site-card-title" href="${escapeHtml(mapsUrl)}" target="_blank"
+              rel="noopener noreferrer" data-site-index="${index}"
+              title="Ver en el mapa">${escapeHtml(siteNumber)}</a>
+            <a class="map-link-pin" href="${escapeHtml(mapsUrl)}" target="_blank"
+              rel="noopener noreferrer" data-site-index="${index}"
+              title="Ver en el mapa">📍</a>
+          </div>
+          <dl class="site-card-fields">${fields}</dl>
+        </article>
+      `;
+    })
     .join('');
+
+  // Al hacer clic en un resultado, el mapa se actualiza dentro de la página.
+  resultsBody.querySelectorAll('[data-site-index]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showSiteMap(sitios[Number(link.dataset.siteIndex)], { scroll: true });
+    });
+  });
 
   resultsCount.textContent = `${sitios.length} ${sitios.length === 1 ? 'resultado' : 'resultados'}`;
   resultsPanel.hidden = false;
+
+  // Muestra directamente la ubicación del primer resultado.
+  showSiteMap(sitios[0]);
 }
 
 if (searchForm) {
