@@ -24,6 +24,14 @@ export function errorHandler(error, req, res, next) {
     message = 'Ya existe un registro con estos datos';
   }
 
+  if (error.name === 'MulterError') {
+    status = 400;
+    message =
+      error.code === 'LIMIT_FILE_SIZE'
+        ? 'El archivo supera el tamaño máximo permitido (15 MB)'
+        : `Error al cargar el archivo: ${error.message}`;
+  }
+
   if (status >= 500) {
     console.error(error);
   }

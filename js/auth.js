@@ -99,7 +99,7 @@ if (loginForm) {
       setStatus(status, `Bienvenido, ${data.user.nombre}. Redirigiendo...`, 'success');
 
       setTimeout(() => {
-        window.location.href = '../index.html';
+        window.location.href = './panel.html';
       }, 1200);
     } catch (error) {
       setStatus(status, error.message, 'error');

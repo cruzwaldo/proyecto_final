@@ -1,0 +1,290 @@
+/* =========================================================
+   INTEGRATEL — Módulo de sitios
+   ========================================================= */
+
+.sitios-section {
+    background:
+        radial-gradient(circle at 12% 0%, rgba(8, 122, 200, 0.08), transparent 42%),
+        linear-gradient(180deg, var(--white), var(--frost));
+}
+
+.sitios-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: clamp(22px, 3vw, 34px);
+}
+
+.sitios-card {
+    padding: clamp(24px, 3vw, 36px);
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.step-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+
+    color: var(--electric);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    background-color: rgba(8, 122, 200, 0.09);
+    border: 1px solid rgba(8, 122, 200, 0.2);
+    border-radius: 999px;
+}
+
+.sitios-card h2 {
+    margin-bottom: 10px;
+
+    color: var(--navy);
+    font-size: clamp(21px, 2.2vw, 26px);
+    letter-spacing: -0.02em;
+}
+
+.sitios-text {
+    margin-bottom: 22px;
+
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.sitios-text strong {
+    color: var(--navy);
+}
+
+.sitios-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---------- Carga de archivo ---------- */
+
+.upload-compact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.upload-compact .btn {
+    flex: 1;
+}
+
+.upload-compact input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.attach-btn {
+    cursor: pointer;
+}
+
+.attach-btn span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.file-name {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    word-break: break-word;
+}
+
+.file-name.has-file {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+/* ---------- Campos ---------- */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px 15px;
+
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--ink);
+
+    background-color: var(--frost);
+    border: 1.5px solid var(--gray-blue);
+    border-radius: var(--radius-sm);
+    outline: none;
+
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.campo input::placeholder {
+    color: #8a9bab;
+}
+
+.campo input:focus {
+    background-color: var(--white);
+    border-color: var(--electric);
+    box-shadow: 0 0 0 4px rgba(8, 122, 200, 0.14);
+}
+
+/* ---------- Estados ---------- */
+
+.form-status {
+    display: none;
+
+    padding: 11px 14px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+}
+
+.form-status.is-visible {
+    display: block;
+}
+
+.form-status.success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+
+.form-status.error {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.form-status.info {
+    color: var(--medium);
+    background-color: rgba(8, 122, 200, 0.08);
+    border-color: rgba(8, 122, 200, 0.2);
+}
+
+/* ---------- Resultados ---------- */
+
+.results-panel {
+    margin-top: clamp(28px, 4vw, 44px);
+    padding: clamp(22px, 3vw, 32px);
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.results-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.results-head h2 {
+    color: var(--navy);
+    font-size: clamp(20px, 2.2vw, 24px);
+    letter-spacing: -0.02em;
+}
+
+.results-count {
+    padding: 5px 12px;
+
+    color: var(--medium);
+    font-size: 13px;
+    font-weight: 700;
+
+    background-color: rgba(8, 122, 200, 0.09);
+    border-radius: 999px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius);
+}
+
+.sitios-table {
+    width: 100%;
+    min-width: 1040px;
+
+    border-collapse: collapse;
+
+    font-size: 13.5px;
+}
+
+.sitios-table th,
+.sitios-table td {
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.sitios-table thead {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.sitios-table th {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.sitios-table tbody tr:nth-child(even) {
+    background-color: var(--frost);
+}
+
+.sitios-table tbody tr:hover {
+    background-color: rgba(8, 122, 200, 0.06);
+}
+
+.sitios-table td {
+    color: var(--ink);
+    border-top: 1px solid var(--gray-blue);
+}
+
+.sitios-table td:first-child {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.empty-state {
+    padding: 22px;
+    color: var(--muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .sitios-layout {
+        grid-template-columns: 1fr;
+    }
+}
