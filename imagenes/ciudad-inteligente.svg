@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Ciudad moderna conectada con antenas 5G, paneles solares y edificios inteligentes bajo un cielo azul">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04182e"/>
+      <stop offset="0.32" stop-color="#06213D"/>
+      <stop offset="0.58" stop-color="#0a4a7a"/>
+      <stop offset="0.78" stop-color="#087AC8"/>
+      <stop offset="0.93" stop-color="#4fa7dd"/>
+      <stop offset="1" stop-color="#9ed3f2"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.28" stop-color="#cdeaff" stop-opacity="0.55"/>
+      <stop offset="0.65" stop-color="#7cc0ea" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7cc0ea" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="farCity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17639A" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#06213D" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <linearGradient id="midCity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3a63"/>
+      <stop offset="1" stop-color="#04182e"/>
+    </linearGradient>
+
+    <linearGradient id="frontCity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#052441"/>
+      <stop offset="1" stop-color="#02101e"/>
+    </linearGradient>
+
+    <linearGradient id="towerSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C7D0D9"/>
+      <stop offset="1" stop-color="#7f97ab"/>
+    </linearGradient>
+
+    <linearGradient id="solarPanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087AC8"/>
+      <stop offset="0.5" stop-color="#0a4f83"/>
+      <stop offset="1" stop-color="#06213D"/>
+    </linearGradient>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a8fd4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#06213D" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#087AC8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9ed3f2" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#087AC8" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#9ed3f2" stroke-width="1" stroke-opacity="0.045"/>
+    </pattern>
+
+    <pattern id="windowsA" width="26" height="34" patternUnits="userSpaceOnUse">
+      <rect x="6" y="7" width="10" height="14" rx="2" fill="#9ed3f2" fill-opacity="0.55"/>
+      <rect x="6" y="7" width="10" height="14" rx="2" fill="url(#glass)"/>
+    </pattern>
+
+    <pattern id="windowsB" width="34" height="42" patternUnits="userSpaceOnUse">
+      <rect x="9" y="9" width="12" height="17" rx="2" fill="#7cc0ea" fill-opacity="0.32"/>
+    </pattern>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="nodeGlow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Cielo -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- Sol y resplandor -->
+  <circle cx="1505" cy="212" r="260" fill="url(#sunGlow)"/>
+  <circle cx="1505" cy="212" r="66" fill="#f4f6f8" fill-opacity="0.95"/>
+
+  <!-- Nubes suaves -->
+  <g fill="#f4f6f8" opacity="0.08">
+    <ellipse cx="320" cy="240" rx="230" ry="46"/>
+    <ellipse cx="470" cy="220" rx="150" ry="34"/>
+    <ellipse cx="1080" cy="170" rx="270" ry="42"/>
+    <ellipse cx="1270" cy="195" rx="160" ry="28"/>
+    <ellipse cx="1730" cy="330" rx="190" ry="34"/>
+  </g>
+
+  <!-- Conexiones de red en el cielo -->
+  <g stroke="#9ed3f2" stroke-opacity="0.35" stroke-width="1.6" fill="none">
+    <path d="M330 470 L560 360 L820 430 L1040 300 L1320 380 L1580 280"/>
+    <path d="M560 360 L600 190 L1040 300"/>
+    <path d="M1320 380 L1400 200"/>
+  </g>
+  <g fill="#9ed3f2" filter="url(#nodeGlow)">
+    <circle cx="330" cy="470" r="4"/>
+    <circle cx="560" cy="360" r="5"/>
+    <circle cx="820" cy="430" r="3.5"/>
+    <circle cx="1040" cy="300" r="5"/>
+    <circle cx="1320" cy="380" r="4"/>
+    <circle cx="1580" cy="280" r="4.5"/>
+    <circle cx="600" cy="190" r="3"/>
+    <circle cx="1400" cy="200" r="3"/>
+  </g>
+
+  <!-- Skyline lejano -->
+  <path fill="url(#farCity)" d="M0 760h70v-90h48v90h58v-140h60v140h52v-70h72v70h56v-120h54v120h66v-180h62v180h58v-95h70v95h60v-150h64v150h54v-80h74v80h62v-130h58v130h64v-60h72v60h60v-110h56v110h66v-70h70v70h60v-145h58v145h64v-85h70v85h56v-120h60v120h52v-55h74v55h60v-130h60v130h62v-80h70v80h60v-110h56v110h58v-60h72v60h62v-90h58v90h64v-130h58v130h66v-70h70v70h56v-110h60v110h64v-80h70v80h60v-50h72v50h62v320H0z"/>
+
+  <!-- Bruma urbana -->
+  <rect y="700" width="1920" height="240" fill="#0a4a7a" opacity="0.22"/>
+
+  <!-- City midground -->
+  <g fill="url(#midCity)">
+    <rect x="0" y="740" width="130" height="340"/>
+    <rect x="120" y="690" width="90" height="390"/>
+    <rect x="206" y="770" width="120" height="310"/>
+    <rect x="470" y="720" width="150" height="360"/>
+    <rect x="606" y="660" width="110" height="420"/>
+    <rect x="700" y="760" width="140" height="320"/>
+    <rect x="1000" y="700" width="130" height="380"/>
+    <rect x="1120" y="760" width="170" height="320"/>
+    <rect x="1420" y="680" width="120" height="400"/>
+    <rect x="1530" y="750" width="180" height="330"/>
+    <rect x="1760" y="710" width="160" height="370"/>
+  </g>
+
+  <g fill="url(#windowsB)">
+    <rect x="120" y="720" width="90" height="250"/>
+    <rect x="470" y="750" width="150" height="280"/>
+    <rect x="606" y="690" width="110" height="320"/>
+    <rect x="1000" y="730" width="130" height="300"/>
+    <rect x="1420" y="710" width="120" height="300"/>
+    <rect x="1530" y="780" width="180" height="260"/>
+    <rect x="1760" y="740" width="160" height="300"/>
+  </g>
+
+  <!-- Edificio inteligente con fachada de cristal -->
+  <g>
+    <rect x="820" y="470" width="200" height="610" fill="#06213D"/>
+    <rect x="820" y="470" width="200" height="610" fill="url(#windowsA)"/>
+    <rect x="820" y="470" width="200" height="610" fill="url(#glass)"/>
+    <rect x="836" y="486" width="168" height="578" fill="none" stroke="#7cc0ea" stroke-opacity="0.25" stroke-width="2"/>
+    <line x1="930" y1="470" x2="930" y2="1080" stroke="#9ed3f2" stroke-opacity="0.16" stroke-width="2"/>
+    <rect x="900" y="432" width="40" height="38" fill="#0b3a63"/>
+    <line x1="920" y1="432" x2="920" y2="386" stroke="#C7D0D9" stroke-width="3"/>
+    <circle cx="920" cy="382" r="5" fill="#9ed3f2" filter="url(#nodeGlow)"/>
+  </g>
+
+  <!-- Edificio con techo solar -->
+  <g>
+    <rect x="1260" y="640" width="130" height="440" fill="#052441"/>
+    <rect x="1260" y="640" width="130" height="440" fill="url(#windowsB)"/>
+    <rect x="1250" y="632" width="150" height="10" fill="#0b3a63"/>
+    <!-- Paneles solares inclinados -->
+    <g stroke="#9ed3f2" stroke-opacity="0.5" stroke-width="1">
+      <path d="M1262 628 L1300 604 L1348 604 L1310 628 Z" fill="url(#solarPanel)"/>
+      <path d="M1314 628 L1352 604 L1400 604 L1362 628 Z" fill="url(#solarPanel)"/>
+      <path d="M1262 628 L1310 628 M1281 616 L1329 616 M1300 604 L1348 604" fill="none"/>
+      <path d="M1314 628 L1362 628 M1333 616 L1381 616 M1352 604 L1400 604" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Torre 5G principal -->
+  <g>
+    <path d="M300 880 L342 360 L360 360 L402 880 Z" fill="none" stroke="url(#towerSteel)" stroke-width="5"/>
+    <path d="M318 700 L386 700 M312 780 L392 780 M306 860 L398 860" stroke="url(#towerSteel)" stroke-width="4"/>
+    <path d="M320 700 L384 780 M384 700 L320 780 M315 780 L390 860 M390 780 L315 860" stroke="#7f97ab" stroke-width="3"/>
+    <path d="M335 540 L365 540 M330 620 L370 620" stroke="url(#towerSteel)" stroke-width="4"/>
+    <path d="M337 540 L367 620 M367 540 L337 620" stroke="#7f97ab" stroke-width="3"/>
+    <rect x="336" y="340" width="30" height="26" rx="5" fill="#C7D0D9"/>
+    <circle cx="351" cy="330" r="7" fill="#9ed3f2" filter="url(#nodeGlow)"/>
+    <line x1="351" y1="323" x2="351" y2="300" stroke="#C7D0D9" stroke-width="3"/>
+
+    <!-- Ondas 5G -->
+    <g fill="none" stroke="#9ed3f2" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)">
+      <path d="M410 300 q45 30 0 60" opacity="0.9"/>
+      <path d="M438 276 q80 54 0 108" opacity="0.65"/>
+      <path d="M468 252 q118 78 0 156" opacity="0.42"/>
+      <path d="M292 300 q-45 30 0 60" opacity="0.9"/>
+      <path d="M264 276 q-80 54 0 108" opacity="0.65"/>
+      <path d="M234 252 q-118 78 0 156" opacity="0.42"/>
+    </g>
+    <g fill="#9ed3f2" opacity="0.9">
+      <text x="345" y="292" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold">5G</text>
+    </g>
+  </g>
+
+  <!-- Torres pequeñas -->
+  <g stroke="url(#towerSteel)" stroke-width="3" fill="none">
+    <path d="M1695 740 L1710 560 L1730 560 L1745 740"/>
+    <path d="M1704 640 L1736 640 M1701 690 L1739 690"/>
+    <path d="M1710 560 L1730 640 M1730 560 L1710 640"/>
+    <path d="M1712 556 q30 20 0 44" stroke="#9ed3f2" opacity="0.7"/>
+    <path d="M1728 556 q-30 20 0 44" stroke="#9ed3f2" opacity="0.7"/>
+  </g>
+
+  <!-- Haz de datos -->
+  <path d="M351 330 Q760 240 920 382" fill="none" stroke="url(#beam)" stroke-width="2"/>
+
+  <!-- City foreground -->
+  <g fill="url(#frontCity)">
+    <rect x="0" y="850" width="250" height="230"/>
+    <rect x="240" y="900" width="180" height="180"/>
+    <rect x="530" y="860" width="220" height="220"/>
+    <rect x="730" y="920" width="200" height="160"/>
+    <rect x="1100" y="880" width="200" height="200"/>
+    <rect x="1290" y="910" width="170" height="170"/>
+    <rect x="1450" y="850" width="230" height="230"/>
+    <rect x="1670" y="895" width="250" height="185"/>
+  </g>
+
+  <g fill="url(#windowsA)" opacity="0.65">
+    <rect x="0" y="870" width="250" height="210"/>
+    <rect x="530" y="880" width="220" height="200"/>
+    <rect x="1100" y="900" width="200" height="180"/>
+    <rect x="1450" y="870" width="230" height="210"/>
+  </g>
+
+  <!-- Paneles solares en primer plano -->
+  <g>
+    <g stroke="#9ed3f2" stroke-opacity="0.35" stroke-width="1.5">
+      <path d="M560 1035 L600 960 L720 960 L680 1035 Z" fill="url(#solarPanel)"/>
+      <path d="M690 1035 L730 960 L850 960 L810 1035 Z" fill="url(#solarPanel)"/>
+      <path d="M820 1035 L860 960 L980 960 L940 1035 Z" fill="url(#solarPanel)"/>
+      <path d="M950 1035 L990 960 L1110 960 L1070 1035 Z" fill="url(#solarPanel)"/>
+      <path d="M560 1035 L680 1035 M580 998 L700 998 M600 960 L720 960" fill="none"/>
+      <path d="M690 1035 L810 1035 M710 998 L830 998 M730 960 L850 960" fill="none"/>
+      <path d="M820 1035 L940 1035 M840 998 L960 998 M860 960 L980 960" fill="none"/>
+      <path d="M950 1035 L1070 1035 M970 998 L1090 998 M990 960 L1110 960" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Línea de horizonte luminosa -->
+  <line x1="0" y1="852" x2="1920" y2="852" stroke="#9ed3f2" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Degradado inferior para integrar con el hero -->
+  <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#06213D" stop-opacity="0"/>
+    <stop offset="1" stop-color="#06213D" stop-opacity="0.9"/>
+  </linearGradient>
+  <rect y="880" width="1920" height="200" fill="url(#fadeBottom)"/>
+</svg>

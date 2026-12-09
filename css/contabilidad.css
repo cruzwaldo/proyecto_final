@@ -1,0 +1,261 @@
+/* =========================================================
+   INTEGRATEL — Módulo de contabilidad
+   ========================================================= */
+
+.contabilidad-section {
+    padding-top: clamp(40px, 5vw, 64px);
+    padding-bottom: clamp(56px, 7vw, 96px);
+
+    background:
+        radial-gradient(circle at 12% 0%, rgba(8, 122, 200, 0.08), transparent 42%),
+        linear-gradient(180deg, var(--white), var(--frost));
+}
+
+.contabilidad-section .container {
+    max-width: 1120px;
+}
+
+/* Encabezado azul compacto, igual que el módulo de sitios */
+.contabilidad-hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(38px, 4.6vw, 60px) clamp(22px, 3.4vw, 42px);
+    border-radius: var(--radius-lg);
+}
+
+.contabilidad-hero .container {
+    padding: 0;
+}
+
+.contabilidad-hero h1 {
+    max-width: 700px;
+    font-size: clamp(28px, 3.6vw, 44px);
+}
+
+.contabilidad-hero p {
+    max-width: 640px;
+    margin-top: 14px;
+}
+
+/* ---------- Encabezado de la sección ---------- */
+
+.contabilidad-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-bottom: clamp(22px, 3vw, 32px);
+}
+
+.contabilidad-head .eyebrow {
+    margin-bottom: 12px;
+}
+
+.contabilidad-head .section-title {
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.contabilidad-head .section-text {
+    margin-top: 10px;
+    max-width: 560px;
+    font-size: 15.5px;
+}
+
+.contabilidad-count {
+    padding: 6px 14px;
+
+    color: var(--medium);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    background-color: rgba(8, 122, 200, 0.09);
+    border: 1px solid rgba(8, 122, 200, 0.18);
+    border-radius: 999px;
+}
+
+/* ---------- Tarjetas ---------- */
+
+.contabilidad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: clamp(14px, 2vw, 20px);
+}
+
+.fin-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    padding: clamp(22px, 2.6vw, 28px);
+
+    font-family: var(--font);
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+
+    background-color: var(--white);
+    border: 1.5px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    cursor: pointer;
+    overflow: hidden;
+
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fin-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+
+    background: linear-gradient(90deg, var(--electric), var(--medium));
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.fin-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(8, 122, 200, 0.45);
+    box-shadow: var(--shadow);
+}
+
+.fin-card:hover::before {
+    opacity: 1;
+}
+
+.fin-card:focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 3px;
+}
+
+.fin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    color: var(--electric);
+    background: linear-gradient(145deg, rgba(8, 122, 200, 0.14), rgba(23, 99, 154, 0.05));
+    border: 1px solid rgba(8, 122, 200, 0.25);
+    border-radius: 15px;
+
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.fin-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.fin-card:hover .fin-icon {
+    color: var(--white);
+    background: linear-gradient(145deg, var(--electric), var(--medium));
+    transform: scale(1.04);
+}
+
+.fin-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    flex: 1 1 auto;
+}
+
+.fin-card-body h2 {
+    color: var(--navy);
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.fin-card-body p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.fin-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 14px;
+    border-top: 1px solid var(--gray-blue);
+}
+
+.fin-tag {
+    padding: 4px 10px;
+
+    color: var(--medium);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+
+    background-color: rgba(8, 122, 200, 0.08);
+    border-radius: 999px;
+}
+
+.fin-arrow {
+    color: var(--electric);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+
+    transition: transform 0.25s ease;
+}
+
+.fin-card:hover .fin-arrow {
+    transform: translateX(4px);
+}
+
+/* ---------- Estado ---------- */
+
+.form-status {
+    display: none;
+
+    margin-top: 22px;
+    padding: 12px 15px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+}
+
+.form-status.is-visible {
+    display: block;
+}
+
+.form-status.info {
+    color: var(--medium);
+    background-color: rgba(8, 122, 200, 0.08);
+    border-color: rgba(8, 122, 200, 0.2);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 520px) {
+    .contabilidad-head {
+        align-items: flex-start;
+    }
+
+    .contabilidad-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fin-card {
+        padding: 20px;
+    }
+}

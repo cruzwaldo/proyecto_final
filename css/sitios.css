@@ -1,0 +1,440 @@
+/* =========================================================
+   INTEGRATEL — Módulo de sitios
+   ========================================================= */
+
+.sitios-section {
+    padding-top: clamp(32px, 4vw, 52px);
+    padding-bottom: clamp(48px, 6vw, 80px);
+
+    background:
+        radial-gradient(circle at 12% 0%, rgba(8, 122, 200, 0.08), transparent 42%),
+        linear-gradient(180deg, var(--white), var(--frost));
+}
+
+/* El módulo de sitios es más angosto que el resto del sitio. */
+.sitios-section .container {
+    max-width: 1060px;
+}
+
+/* Encabezado azul más angosto y compacto */
+.sitios-hero {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: clamp(34px, 4vw, 54px) clamp(20px, 3vw, 36px);
+    border-radius: var(--radius-lg);
+}
+
+.sitios-hero .container {
+    padding: 0;
+}
+
+.sitios-hero h1 {
+    max-width: 640px;
+    font-size: clamp(26px, 3.2vw, 40px);
+}
+
+.sitios-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-areas:
+        "consulta mapa"
+        "resultados mapa";
+    grid-template-rows: auto auto;
+
+    align-items: stretch;
+    gap: clamp(16px, 2.2vw, 24px);
+}
+
+.sitios-card {
+    padding: clamp(24px, 3vw, 36px);
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.sitios-card h2 {
+    margin-bottom: 10px;
+
+    color: var(--navy);
+    font-size: clamp(21px, 2.2vw, 26px);
+    letter-spacing: -0.02em;
+}
+
+.sitios-text {
+    margin-bottom: 22px;
+
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.sitios-text strong {
+    color: var(--navy);
+}
+
+.sitios-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---------- Campos ---------- */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px 15px;
+
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--ink);
+
+    background-color: var(--frost);
+    border: 1.5px solid var(--gray-blue);
+    border-radius: var(--radius-sm);
+    outline: none;
+
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.campo input::placeholder {
+    color: #8a9bab;
+}
+
+.campo input:focus {
+    background-color: var(--white);
+    border-color: var(--electric);
+    box-shadow: 0 0 0 4px rgba(8, 122, 200, 0.14);
+}
+
+/* ---------- Estados ---------- */
+
+.form-status {
+    display: none;
+
+    padding: 11px 14px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+}
+
+.form-status.is-visible {
+    display: block;
+}
+
+.form-status.success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+
+.form-status.error {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.form-status.info {
+    color: var(--medium);
+    background-color: rgba(8, 122, 200, 0.08);
+    border-color: rgba(8, 122, 200, 0.2);
+}
+
+/* ---------- Resultados ---------- */
+
+.results-panel {
+    grid-area: resultados;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: 0;
+    padding: clamp(16px, 2vw, 22px);
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.results-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.results-head h2 {
+    color: var(--navy);
+    font-size: clamp(20px, 2.2vw, 24px);
+    letter-spacing: -0.02em;
+}
+
+.results-count {
+    padding: 5px 12px;
+
+    color: var(--medium);
+    font-size: 13px;
+    font-weight: 700;
+
+    background-color: rgba(8, 122, 200, 0.09);
+    border-radius: 999px;
+}
+
+/* ---------- Resultados en tarjetas (máx. 2 por fila) ---------- */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.site-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 13px;
+
+    background-color: var(--frost);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-card:hover {
+    border-color: rgba(8, 122, 200, 0.4);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-blue);
+}
+
+.site-card-title {
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.site-card-title:hover {
+    color: var(--electric);
+}
+
+.site-card-fields {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Cada campo se muestra como una fila de tabla: etiqueta | valor */
+.site-card-field {
+    display: grid;
+    grid-template-columns: 45% 55%;
+
+    min-width: 0;
+    border-bottom: 1px solid var(--gray-blue);
+}
+
+.site-card-field:last-child {
+    border-bottom: 0;
+}
+
+.site-card-field:nth-child(even) {
+    background-color: rgba(8, 122, 200, 0.035);
+}
+
+.site-card-field dt {
+    display: flex;
+    align-items: center;
+
+    padding: 6px 8px;
+
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+
+    background-color: rgba(6, 33, 61, 0.035);
+    border-right: 1px solid var(--gray-blue);
+}
+
+.site-card-field dd {
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+    padding: 6px 8px;
+
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Enlaces a Google Maps ---------- */
+
+.map-link {
+    color: var(--electric);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.map-link:hover {
+    color: var(--navy);
+}
+
+.map-link-pin {
+    display: inline-block;
+    padding: 4px 7px;
+
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+
+    background-color: rgba(8, 122, 200, 0.09);
+    border-radius: 10px;
+}
+
+.map-link-pin:hover {
+    background-color: rgba(8, 122, 200, 0.18);
+}
+
+/* ---------- Mapa incrustado ---------- */
+
+.site-map {
+    grid-area: mapa;
+    align-self: stretch;
+
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 0;
+    padding: clamp(18px, 2.6vw, 26px);
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-map[hidden] {
+    display: none;
+}
+
+.site-map-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.site-map-head h3 {
+    color: var(--navy);
+    font-size: clamp(17px, 2vw, 20px);
+    letter-spacing: -0.01em;
+}
+
+.site-map iframe {
+    display: block;
+    flex: 1 1 auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 600px) {
+    .site-map iframe {
+        height: 300px;
+    }
+}
+
+.empty-state {
+    padding: 22px;
+    color: var(--muted);
+    font-size: 14.5px;
+    text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+.sitios-card-compact {
+    grid-area: consulta;
+    width: 100%;
+    padding: clamp(20px, 2.6vw, 28px);
+}
+
+@media (max-width: 900px) {
+    .sitios-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "consulta"
+            "resultados"
+            "mapa";
+        grid-template-rows: auto;
+    }
+
+    .site-map iframe {
+        height: 360px;
+    }
+}
+
+@media (max-width: 560px) {
+    .results-panel {
+        width: auto;
+    }
+
+    .results-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

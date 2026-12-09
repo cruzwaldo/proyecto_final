@@ -1,36 +1,42 @@
-main {
-    min-height: calc(100vh - 180px);
-    padding: 60px 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* =========================================================
+   INTEGRATEL — Contacto
+   ========================================================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    align-items: start;
+    gap: clamp(28px, 4vw, 48px);
 }
 
+/* ---------- Formulario ---------- */
+
 .contacto {
-    width: 100%;
-    max-width: 700px;
-    padding: 200px;
-    background-color: rgba(255, 255, 255, 0.97);
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    padding: clamp(28px, 4vw, 44px);
+
+    background-color: var(--white);
+    border: 1px solid var(--gray-blue);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
 }
-.contacto h1 {
-    margin-bottom: 15px;
-    color: #075985;
-    font-size: 38px;
-    text-align: center;
+
+.contacto h2 {
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: clamp(24px, 2.6vw, 30px);
+    letter-spacing: -0.02em;
 }
+
 .descripcion {
-    margin-bottom: 30px;
-    color: #555555;
-    font-size: 16px;
-    line-height: 1.6;
-    text-align: center;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.7;
 }
+
 .formulario_contacto {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
@@ -40,42 +46,49 @@ main {
     gap: 8px;
 }
 
-.campo label {
-    color: #222222;
-    font-size: 16px;
-    font-weight: bold;
+.campo-full {
+    grid-column: 1 / -1;
 }
 
+.campo label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+}
 
 .campo input,
 .campo select,
 .campo textarea {
     width: 100%;
     padding: 13px 15px;
-    border: 2px solid #dddddd;
-    border-radius: 8px;
-    background-color: #ffffff;
-    color: #222222;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
+
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--ink);
+
+    background-color: var(--frost);
+    border: 1.5px solid var(--gray-blue);
+    border-radius: var(--radius-sm);
     outline: none;
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
+
 .campo input::placeholder,
 .campo textarea::placeholder {
-    color: #999999;
+    color: #8a9bab;
 }
 
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
-    border-color: #0099cc;
-    box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.15);
+    background-color: var(--white);
+    border-color: var(--electric);
+    box-shadow: 0 0 0 4px rgba(8, 122, 200, 0.14);
 }
 
-.campo select {cursor: pointer;
+.campo select {
+    cursor: pointer;
 }
 
 .campo textarea {
@@ -85,33 +98,141 @@ main {
 
 .formulario_contacto button {
     width: 100%;
-    padding: 15px;
-    margin-top: 10px;
+    margin-top: 6px;
+    padding: 15px 24px;
+
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+
+    background-color: var(--electric);
     border: none;
-    border-radius: 8px;
-    background-color: #075985;
-    color: #ffffff;
-    font-size: 17px;
-    font-weight: bold;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: background-color 0.3s ease,
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
+
+    box-shadow: 0 10px 24px rgba(8, 122, 200, 0.28);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .formulario_contacto button:hover {
-    background-color: #0099cc;
+    background-color: var(--medium);
     transform: translateY(-2px);
-    box-shadow:0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 14px 30px rgba(8, 122, 200, 0.36);
 }
 
 .formulario_contacto button:active {
     transform: translateY(0);
 }
-.campo input:valid,
-.campo select:valid,
-.campo textarea:valid {
-    border-color: #cccccc;
+
+/* ---------- Panel de información ---------- */
+
+.contact-info {
+    padding: clamp(28px, 4vw, 40px);
+
+    background:
+        radial-gradient(circle at 85% 10%, rgba(8, 122, 200, 0.5), transparent 55%),
+        linear-gradient(150deg, var(--navy), var(--medium));
+
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    color: var(--white);
 }
 
+.contact-info h2 {
+    margin-bottom: 8px;
+    font-size: clamp(22px, 2.4vw, 26px);
+    letter-spacing: -0.01em;
+}
 
+.contact-info > p {
+    margin-bottom: 26px;
+    color: rgba(244, 246, 248, 0.8);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding-bottom: 26px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(199, 208, 217, 0.22);
+}
+
+.info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.info-icon {
+    flex: 0 0 auto;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    color: var(--white);
+
+    background-color: rgba(8, 122, 200, 0.35);
+    border: 1px solid rgba(199, 208, 217, 0.3);
+    border-radius: 12px;
+}
+
+.info-list strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9ed3f2;
+}
+
+.info-list a,
+.info-list span {
+    color: var(--frost);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.info-list a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.contact-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.contact-tags span {
+    padding: 6px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--frost);
+    background-color: rgba(244, 246, 248, 0.1);
+    border: 1px solid rgba(199, 208, 217, 0.28);
+    border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .formulario_contacto {
+        grid-template-columns: 1fr;
+    }
+}
