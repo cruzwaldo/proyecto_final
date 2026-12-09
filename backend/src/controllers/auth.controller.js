@@ -3,6 +3,8 @@ import {
   loginUser,
   requestPasswordReset,
   resetPassword as resetPasswordService,
+  listUsers,
+  updateUserByAdmin,
 } from '../services/auth.service.js';
 
 function createError(message, status = 400) {
@@ -46,7 +48,9 @@ export async function register(req, res, next) {
     });
 
     res.status(201).json({
-      message: 'Cuenta creada correctamente',
+      message: result.pending
+        ? 'Cuenta creada. Queda pendiente de aprobación del superusuario.'
+        : 'Cuenta creada correctamente',
       ...result,
     });
   } catch (error) {
@@ -117,6 +121,60 @@ export async function resetPassword(req, res, next) {
     const result = await resetPasswordService({ token, password });
 
     res.json(result);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function perfil(req, res) {
+  const user = req.user;
+
+  res.json({
+    user: {
+      id: user._id,
+      nombre: user.nombre,
+      correo: user.correo,
+      direccion: user.direccion,
+      telefono: user.telefono,
+      cargo: user.cargo,
+      rol: user.rol || 'usuario',
+      estado: user.estado || 'aprobado',
+    },
+  });
+}
+
+export async function listarUsuarios(req, res, next) {
+  try {
+    const usuarios = await listUsers();
+
+    res.json({
+      total: usuarios.length,
+      usuarios,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function actualizarUsuario(req, res, next) {
+  try {
+    const { estado, rol } = req.body || {};
+
+    if (estado === undefined && rol === undefined) {
+      throw createError('Indica el estado o el rol que deseas actualizar');
+    }
+
+    const result = await updateUserByAdmin({
+      id: req.params.id,
+      estado,
+      rol,
+      actorId: req.user._id,
+    });
+
+    res.json({
+      message: 'Usuario actualizado correctamente',
+      ...result,
+    });
   } catch (error) {
     next(error);
   }

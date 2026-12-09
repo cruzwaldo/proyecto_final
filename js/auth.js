@@ -144,17 +144,29 @@ if (registerForm) {
     try {
       const data = await apiRequest('/auth/register', { body: payload });
 
-      saveSession(data);
-      setStatus(status, 'Cuenta creada correctamente. Redirigiendo al inicio de sesión...', 'success');
+      if (data.token) {
+        saveSession(data);
+        setStatus(status, 'Cuenta creada correctamente. Redirigiendo...', 'success');
+
+        setTimeout(() => {
+          window.location.href = './panel.html';
+        }, 1400);
+        return;
+      }
+
+      registerForm.reset();
+      setLoading(submitButton, false);
+      setStatus(
+        status,
+        data.message ||
+          'Cuenta creada. Queda pendiente de aprobación por el superusuario.',
+        'success'
+      );
 
       sessionStorage.setItem(
         'integratel_flash',
-        'Tu cuenta fue creada. Ya puedes iniciar sesión.'
+        'Tu cuenta está pendiente de aprobación. Te notificaremos por correo cuando sea aprobada.'
       );
-
-      setTimeout(() => {
-        window.location.href = './login.html';
-      }, 1400);
     } catch (error) {
       setStatus(status, error.message, 'error');
       setLoading(submitButton, false);

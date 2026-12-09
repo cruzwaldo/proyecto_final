@@ -30,7 +30,7 @@
                     <details>
                         <summary class="menu_link">Módulos <span aria-hidden="true">▾</span></summary>
                         <ul class="menu-dropdown_list">
-                            <li><a class="menu-dropdown_link" href="./panel.html?modulo=contabilidad">Contabilidad</a></li>
+                            <li><a class="menu-dropdown_link" href="./contabilidad.html">Contabilidad</a></li>
                             <li><a class="menu-dropdown_link" href="./panel.html?modulo=recursos-humanos">Recursos Humanos</a></li>
                             <li><a class="menu-dropdown_link" href="./panel.html?modulo=seguimiento">Seguimiento</a></li>
                             <li><a class="menu-dropdown_link" href="./panel.html?modulo=facturacion">Facturación</a></li>
@@ -157,6 +157,22 @@
                     </div>
 
                 </form>
+
+                <!-- Administración de cuentas (solo superusuario) -->
+                <section class="admin-panel" id="admin-section" hidden>
+                    <div class="admin-head">
+                        <div>
+                            <span class="eyebrow">Superusuario</span>
+                            <h2>Administración de cuentas</h2>
+                            <p class="admin-sub">Aprueba o rechaza las solicitudes de registro.</p>
+                        </div>
+                        <span class="admin-count" id="admin-count"></span>
+                    </div>
+
+                    <div class="admin-list" id="admin-list"></div>
+
+                    <p class="form-status" id="admin-status" role="status" aria-live="polite"></p>
+                </section>
 
             </div>
         </section>

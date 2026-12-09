@@ -20,6 +20,10 @@ export const env = Object.freeze({
   RESET_TOKEN_EXPIRES_MIN: Number(process.env.RESET_TOKEN_EXPIRES_MIN) || 60,
   CORS_ORIGIN: process.env.CORS_ORIGIN || '*',
 
+  SUPERADMIN_EMAIL: (
+    process.env.SUPERADMIN_EMAIL || 'damiancruzwaldo@outlook.es'
+  ).toLowerCase(),
+
   SMTP_HOST: process.env.SMTP_HOST || '',
   SMTP_PORT: Number(process.env.SMTP_PORT) || 587,
   SMTP_USER: process.env.SMTP_USER || '',

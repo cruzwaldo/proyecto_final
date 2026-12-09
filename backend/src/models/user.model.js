@@ -35,6 +35,27 @@ const userSchema = new mongoose.Schema(
       required: [true, 'La contraseña es obligatoria'],
       select: false,
     },
+    rol: {
+      type: String,
+      enum: ['usuario', 'superadmin'],
+      default: 'usuario',
+      index: true,
+    },
+    estado: {
+      type: String,
+      enum: ['pendiente', 'aprobado', 'rechazado'],
+      default: 'pendiente',
+      index: true,
+    },
+    aprobadoEn: {
+      type: Date,
+      default: null,
+    },
+    aprobadoPor: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     resetPasswordToken: {
       type: String,
       select: false,
